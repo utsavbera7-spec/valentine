@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Gift for Srijuu</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #ffe6f0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  .center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+  h1, h2 {
+    font-size: 3em;
+    font-weight: bold;
+    color: #ff3366;
+    margin: 10px 0;
+  }
+  .letter-box {
+    background: #fff0f5;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 600px;
+    animation: roll 0.5s ease-out;
+  }
+  @keyframes roll {
+    from {transform: rotateX(90deg); opacity:0;}
+    to {transform: rotateX(0deg); opacity:1;}
+  }
+  .button {
+    background: #ff66aa;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+  }
+  .button:hover {
+    transform: scale(1.1);
+    background: #ff3399;
+  }
+  .emoji {
+    font-size: 3em;
+    margin: 20px 0;
+  }
+  .letters-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .letters-grid button {
+    font-size: 1.5em;
+    margin: 10px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #ff99cc;
+    border: 2px solid #ff3366;
+    color: white;
+    transition: all 0.3s;
+  }
+  .letters-grid button:hover {
+    transform: scale(1.1);
+    background: #ff66aa;
+  }
+  .big-letter {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ff0033;
+    margin: 20px;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+  }
+  .floating-heart {
+    position: absolute;
+    font-size: 2em;
+    animation: float 5s linear infinite;
+  }
+  @keyframes float {
+    0% {transform: translateY(100vh) rotate(0deg);}
+    100% {transform: translateY(-10vh) rotate(360deg);}
+  }
+  img.big-img {
+    width: 150px;
+    margin: 20px 0;
+    border-radius: 20px;
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce {
+    from {transform: translateY(0);}
+    to {transform: translateY(-20px);}
+  }
+</style>
+</head>
+<body>
+
+<div id="main" class="center">
+  <h1>This one is for you 💖<br>Please open it…</h1>
+  <div class="emoji">💌✨</div>
+  <button class="button" onclick="introYes()">Yes</button>
+  <button class="button" onclick="introNo()">No</button>
+</div>
+
+<div id="letters" class="center" style="display:none;">
+  <h1>Valentine Letters</h1>
+  <div class="letters-grid">
+    <button onclick="showLetter(1)">Letter 1</button>
+    <button onclick="showLetter(2)">Letter 2</button>
+    <button onclick="showLetter(3)">Letter 3</button>
+    <button onclick="showLetter(4)">Letter 4</button>
+    <button onclick="showLetter(5)">Letter 5</button>
+    <button onclick="showLetter(6)">Letter 6</button>
+    <button onclick="showLetter(7)">Letter 7</button>
+    <button class="big-letter" onclick="showLetter(8)">LETTER 8</button>
+  </div>
+</div>
+
+<div id="letterContent" class="center" style="display:none;">
+<button class="button" onclick="goBack()">⬅ Back</button></div>
+
+<script>
+function introYes(){
+  document.getElementById('main').innerHTML = '<h1>That\'s my girl 😌💖</h1><div class="emoji">🐱💖</div><button class="button" onclick="showLetters()">Continue</button>';
+}
+function introNo(){
+  document.getElementById('main').innerHTML = '<h1>Pleaseeee open it for meee 🥺💝<br>This gift is only for youuuu 💖</h1><div class="emoji">🎁🐻💗</div><button class="button" onclick="showLetters()">Open My Gift 💌</button>';
+}
+
+function goBack(){
+  history.back();
+}
+function showLetters(){
+  document.getElementById('main').style.display='none';
+  document.getElementById('letters').style.display='flex';
+}
+
+function showLetter(num){
+  let content = document.getElementById('letterContent');
+  content.style.display='block';
+  document.getElementById('letters').style.display='none';
+  let html='';
+  switch(num){
+    case 1:
+      html=`<h2>HAPPY ROSE DAY 🌹</h2><div class='letter-box'><b>Happy Rose Day, my love! Every rose reminds me of you ....beautiful, unique, and making my world brighter....<br>Mereee pyarii si gulabbb ke liyee ekk pyara sa gulabb mere tarab se 🤗💖</b></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 2:
+      html=`<h2>HAPPY PROPOSE DAY 💍</h2><div class='letter-box'><b>Will you be mine forever? 💕</b><br><button class='button' onclick='proposeYes()'>YES</button> <button class='button' onclick='proposeNo()'>NO</button></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 3:
+      html=`<h2>HAPPY CHOCOLATE DAY 💖</h2><div class='letter-box'><b>Mere pyarii si jaan, sending you this chocolatey hug 🤗<br>Like chocolates melt in your mouth, my heart melts for you every second ❤️</b><br><img class='big-img' src='https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Chocolate_%28blue_background%29.jpg/320px-Chocolate_%28blue_background%29.jpg' alt='Heart Chocolate'></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 4:
+      html=`<h2>HAPPY TEDDY DAY 🧸💖</h2><div class='letter-box'><b>Sending you a virtual teddy 🤗 to hug whenever you miss me 💖<br>Happy Teddy Dayyyyy myyy cutttiieeee 🥹💞<br>Every time you hug this teddy… imagine it’s meee…</b><br><img class='big-img' src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Teddy_bear_%28white_background%29.jpg/320px-Teddy_bear_%28white_background%29.jpg' alt='Cute Teddy'></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 5:
+      html=`<h2>HAPPY PROMISE DAY 💖</h2><div class='letter-box'><b>Happy Promise Dayy 💖🤗<br>I promise to always make you smile, hug you in my thoughts, and love you endlesslyyyyyyyy<br>Meraaaa srijuuuuuuu 😭❤️</b></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 6:
+      html=`<h2>HAPPY HUGG DAY 🫂💖</h2><div class='letter-box'><b>Sending you a million hugs in this message… and saving the real ones for when I see youuuuu 😏<br>Loveeee yaaaaaaa 💖</b></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 7:
+      html=`<h2>HAPPY KISS DAYYY 😘💖</h2><div class='letter-box'><b>Happy Kiss Dayyy myyyy darlingggg 💖<br>I ammm giving yaaa a thousand virtual kisses for nowwww with all my love… 😭💞<br>Can’t wait to give you the real oness 😏👀</b></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+    case 8:
+      html=`<h2>HAPPY VALENTINE’S DAYYYY ❤️</h2><div class='letter-box'><b>Happy Valentine’s Dayyyy, my Srijuuu ❤️<br>I just want to say I love you so muchhhhh. You’re so special to meeee, and I feel lucky every day to have you in my lifeeee.<br>Being with you makes everythinggggg betterrrr.<br>You mean the worldddd to me, and I’ll always be yourssss. Foreverrrrr.<br>I love you, my Valentine, my everything, my forever ❤️<br>Yours alwaysss,<br>Utsav</b></div><button class='button' onclick='backLetters()'>Back to Letters ❤️</button>`;
+      break;
+  }
+  content.innerHTML = html;
+}
+
+function backLetters(){
+  document.getElementById('letterContent').style.display='none';
+  document.getElementById('letters').style.display='flex';
+}
+
+function proposeYes(){
+  alert('Yay! 😍💖 You\'re mine forever!');
+}
+function proposeNo(){
+  alert('Hey! You\'re already mine forever 😏💖 You can\'t say no!');
+}
+</script>
+
+</body>
+</html>
